@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, JetBrains_Mono } from "next/font/google";
-import { HERO, MUSIC, SITE } from "@/config/site";
+import { HERO, SITE } from "@/config/site";
 import "./globals.css";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Rail } from "@/components/nav/Rail";
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dusk"}catch(e){}` }} />
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <Preloader lines={HERO.lines} ringText={MUSIC.baseText} location={SITE.location} />
+        <Preloader />
         <SmoothScroll>
           <Rail />
           <MobileBar />

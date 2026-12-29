@@ -74,6 +74,8 @@ export function Story({ player }: { player?: ReactNode }) {
     const fade = (node: HTMLElement, value: number) => {
       node.style.opacity = value.toFixed(3);
       node.style.visibility = value > 0.02 ? "visible" : "hidden";
+      const on = String(value > 0.35);
+      if (node.dataset.in !== on) node.dataset.in = on;
     };
 
     const readTheme = () => {
@@ -226,7 +228,7 @@ export function Story({ player }: { player?: ReactNode }) {
       view.style.visibility = away >= 1 ? "hidden" : "visible";
       if (contact) contact.dataset.landed = String(P > 17.5);
 
-      fade(heroText, smooth(0.8, 1, intro) * (1 - smooth(0.12, 0.42, P / 1.5)));
+      fade(heroText, smooth(0.5, 0.75, intro) * (1 - smooth(0.05, 0.25, P / 1.5)));
       drawRing(geo);
       drawStack(geo, sun, blast);
       steps.forEach((node, i) => {

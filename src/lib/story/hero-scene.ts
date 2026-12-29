@@ -175,10 +175,10 @@ export function createHero(canvas: HTMLCanvasElement, font: Font) {
     },
     /** h: hero progress 0 to 1. intro: sunrise 0 to 1. */
     render(h: number, intro: number, now: number, pointer: number, still: boolean) {
-      const sunUp = lerp(-0.26, lerp(0.085, 0.34, smooth(0.1, 0.95, h)), smooth(0, 0.8, intro));
+      const sunUp = lerp(0.085, 0.34, smooth(0.1, 0.95, h));
       const y = lerp(1.9, 7.6, smooth(0.04, 0.74, h)) + (still ? 0 : Math.sin(now * 0.6) * 0.03);
       const z = lerp(15, 2, smooth(0, 1, h));
-      const pitch = lerp(phone ? 0.1 : 0.075, sunUp, smooth(0.2, 0.78, h));
+      const pitch = lerp(phone ? -0.06 : 0.075, sunUp, smooth(0.2, 0.78, h));
       camera.fov = phone ? FOV.phone : FOV.wide;
       camera.updateProjectionMatrix();
       camera.position.set(pointer * 1.8 * (1 - smooth(0.1, 0.6, h)), y, z);
@@ -187,7 +187,7 @@ export function createHero(canvas: HTMLCanvasElement, font: Font) {
       time.value = now;
       skyUniforms.e.value = sunUp;
       skyUniforms.sr.value = sunAngle;
-      name.position.y = -6 * (1 - smooth(0.35, 0.95, intro));
+      name.position.y = -6 * (1 - smooth(0, 0.6, intro));
       roadUniforms.hz.value = horizon.set(0, y, z - 6000).project(camera).y * 0.5 + 0.5;
       // First the upside-down world for the wet road, then the real one
       road.visible = false;
