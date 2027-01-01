@@ -24,12 +24,14 @@ const HARD = [
   {
     problem: "The 3D car took time to load, and visitors saw an empty screen.",
     name: "Honest loader",
-    result: "The phoenix fills with real progress. After 5 seconds, you can go in without waiting.",
+    result:
+      "The phoenix fills with real progress. After 5 seconds, you can go in without waiting.",
   },
   {
     problem: "The same 3D scene lagged on phones.",
     name: "Smart quality",
-    result: "Phones start with 1 million pixels instead of 3 million. Then the site checks the frame rate and adjusts.",
+    result:
+      "Phones start with 1 million pixels instead of 3 million. Then the site checks the frame rate and adjusts.",
   },
   {
     problem: "Some devices can't run 3D at all.",
@@ -39,7 +41,10 @@ const HARD = [
 ];
 
 const CREDITS = [
-  ["Ary", "Design direction, research and most of the build, including the Precharge opening and the battery scene."],
+  [
+    "Ary",
+    "Design direction, research and most of the build, including the Precharge opening and the battery scene.",
+  ],
   ["Manan", "Early ideas, the menu design and the hero background."],
   ["Claude", "My AI coding assistant during the build."],
 ];
@@ -48,7 +53,9 @@ export default function PhoenixCaseStudy() {
   return (
     <main id="main-content" className="page-shell">
       <div className={s.page}>
-        <Link className={`label ${s.back}`} href={BACK}>← All projects</Link>
+        <Link className={`label ${s.back}`} href={BACK}>
+          ← All projects
+        </Link>
 
         <Takeover>
           <p>
@@ -56,8 +63,12 @@ export default function PhoenixCaseStudy() {
             the design and built most of it.
           </p>
           <div className={s.links}>
-            <a className={s.solid} href={LIVE} target="_blank" rel="noreferrer">Open site</a>
-            <a href={CODE} target="_blank" rel="noreferrer">Code</a>
+            <a className={s.solid} href={LIVE} target="_blank" rel="noreferrer">
+              Open site
+            </a>
+            <a href={CODE} target="_blank" rel="noreferrer">
+              Code
+            </a>
           </div>
         </Takeover>
 
@@ -75,8 +86,9 @@ export default function PhoenixCaseStudy() {
             ))}
           </ol>
           <p className={s.also}>
-            <b>Also built:</b> a 3D tour that plays itself and waits while you read, links from each
-            system to its 3D view, and simple content files so the team can update the site.
+            <b>Also built:</b> a 3D tour that plays itself and waits while you
+            read, links from each system to its 3D view, and simple content
+            files so the team can update the site.
           </p>
           <dl className={s.credits}>
             {CREDITS.map(([name, text]) => (
@@ -89,13 +101,21 @@ export default function PhoenixCaseStudy() {
         </section>
 
         <section className={s.end}>
-          <span className={s.endName} aria-hidden="true">Phoenix</span>
-          <a className={s.endSun} href={LIVE} target="_blank" rel="noreferrer">
-            <span className="display">Visit<br />site</span>
-          </a>
-          <div className={s.links}>
-            <a href={CODE} target="_blank" rel="noreferrer">Code</a>
-            <Link href={BACK}>All projects</Link>
+          <div className={s.endName}>
+            <span aria-hidden="true">Ph</span>
+            <Link
+              className={s.endSun}
+              href={LIVE}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="display">
+                Visit
+                <br />
+                site
+              </span>
+            </Link>
+            <span aria-hidden="true">enix</span>
           </div>
         </section>
       </div>

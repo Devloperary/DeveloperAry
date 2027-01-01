@@ -62,10 +62,11 @@
 
 /* The sun comes back, as the button */
 .end { position: relative; display: grid; align-content: center; justify-items: center; gap: 36px; min-height: 100svh; padding: 72px 20px; overflow: hidden; background: var(--navy); }
-.endName { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -56%); color: var(--navy); -webkit-text-stroke: 3px #2b6381; paint-order: stroke fill; font-size: 36vw; line-height: .8; text-transform: uppercase; white-space: nowrap; font-variation-settings: "wght" 900, "wdth" 62; pointer-events: none; }
-.endSun { position: relative; display: grid; place-items: center; width: clamp(230px, 48svh, 440px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: linear-gradient(var(--sun-a), var(--sun-b)); color: var(--cream); text-align: center; text-decoration: none; transition: transform .5s cubic-bezier(.2,1.4,.4,1); }
-.endSun::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #3f7bff; transform: translateY(101%); transition: transform .5s cubic-bezier(.7,0,.2,1); }
-.endSun span { position: relative; font-size: clamp(64px, 14svh, 128px); font-variation-settings: "wght" 900, "wdth" 62; }
+.end { position: relative; container-type: inline-size; display: grid; align-content: center; justify-items: center; gap: clamp(36px, 7svh, 64px); min-height: 100svh; padding: 72px 20px; overflow: hidden; background: var(--navy); }
+.endName { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .06em .03em; width: 100%; font-size: min(26cqw, 60svh); line-height: .72; text-transform: uppercase; font-variation-settings: "wght" 900, "wdth" 62; }
+.endName > span { color: var(--navy); -webkit-text-stroke: 3px #2b6381; paint-order: stroke fill; }
+.endSun { position: relative; display: grid; place-items: center; width: .74em; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: linear-gradient(var(--sun-a), var(--sun-b)); color: var(--cream); text-align: center; text-decoration: none; transition: transform .5s cubic-bezier(.2,1.4,.4,1); }
+.endSun span { position: relative; font-size: .215em; }
 .endSun:hover, .endSun:focus-visible { transform: scale(1.06); }
 .endSun:hover::before, .endSun:focus-visible::before { transform: translateY(0); }
 .end .links { position: relative; }
@@ -80,4 +81,8 @@
 @media (max-width: 831px) {
   .photos:not(.plain) .words { top: auto; bottom: 96px; width: auto; right: var(--pad); transform: translateY(var(--rise, 0px)); }
   .photos:not(.plain) .words h3 { font-size: min(16vw, 9.5svh); }
+}
+
+@media (max-width: 699px) {
+  .endName { font-size: min(50cqw, 34svh); }
 }
