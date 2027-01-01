@@ -16,9 +16,10 @@ const TURN: Keys = [
   [2.9, -1.8], [3.5, 0], [3.8, 0], [4.45, 1], [4.8, 1], [5.45, 2], [5.8, 2], [6.45, 3], [6.85, 3], [7.35, 4.4],
 ];
 
+const EVERYWHERE = ["Git", "GitHub"];
 const usedIn = (logo: string) => {
   const names = RING_PROJECTS.filter((p) => p.tech.includes(logo)).map((p) => p.name);
-  if (names.length === RING_PROJECTS.length) return "Used in all four projects";
+  if (EVERYWHERE.includes(logo) || names.length === RING_PROJECTS.length) return "Used in all four projects";
   return names.length ? `Used in ${names.join(" and ")}` : "In my toolkit";
 };
 
@@ -70,6 +71,7 @@ export function Story({ player }: { player?: ReactNode }) {
     let mx = 0, my = 0, px = 0, py = 0, shownWord = "";
     let line: [number, number] | null = null;
     let theme = THEMES.dusk;
+    let slow = 0, quality = 1;
 
     const fade = (node: HTMLElement, value: number) => {
       node.style.opacity = value.toFixed(3);
@@ -216,6 +218,14 @@ export function Story({ player }: { player?: ReactNode }) {
       if (picked.current && (!want || P > 11.3)) { picked.current = null; setSelected(null); }
 
       gl.style.visibility = P > 1.45 ? "hidden" : "visible";
+      if (hero && P < 1.45 && intro >= 1 && quality > 0.5 && !reduced) {
+        slow += (dt - slow) * 0.05;
+        if (slow > 1 / 45) {
+          quality = Math.max(0.5, quality - 0.25);
+          slow = 0;
+          hero.setQuality(quality);
+        }
+      }
       if (hero && P < 1.45) hero.render(clamp(P / 1.5, 0, 1), intro, time, px, reduced);
       const blast = blastAt(P, burst, time, reduced);
       const land = Number(contact?.dataset.hang ?? 0.62) * H;
@@ -228,7 +238,7 @@ export function Story({ player }: { player?: ReactNode }) {
       view.style.visibility = away >= 1 ? "hidden" : "visible";
       if (contact) contact.dataset.landed = String(P > 17.5);
 
-      fade(heroText, smooth(0.5, 0.75, intro) * (1 - smooth(0.05, 0.25, P / 1.5)));
+      fade(heroText, smooth(0.15, 0.4, intro) * (1 - smooth(0.05, 0.25, P / 1.5)));
       drawRing(geo);
       drawStack(geo, sun, blast);
       steps.forEach((node, i) => {
@@ -341,8 +351,10 @@ export function Story({ player }: { player?: ReactNode }) {
         {RING_PROJECTS.map((p) => (
           <article key={p.name} className={s.caption} data-el="caption">
             <h2 className={s.mask}><span className={s.big}>{p.name}</span></h2>
-            <p>{p.tech.join(", ")}</p>
+            <p className={s.line}>{p.line}</p>
+            <p className={s.tech}>{p.tech.join(" · ")}</p>
             <a className={`${s.button} ${s.solid}`} href={p.live} target="_blank" rel="noreferrer">Open site</a>
+            {p.story && <a className={s.button} href={p.story}>Case study</a>}
             <a className={s.button} href={p.repo} target="_blank" rel="noreferrer">Code</a>
           </article>
         ))}

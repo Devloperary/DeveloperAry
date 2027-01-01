@@ -7,9 +7,9 @@
 .orb circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .mark { font-size: calc(var(--size) * .4); font-variation-settings: "wght" 900, "wdth" 62; line-height: 1; }
 .count { position: absolute; left: var(--x); top: calc(var(--y) + var(--size) / 2 + 28px); transform: translateX(-50%); font: 13px var(--font-geist-mono), monospace; }
-.run circle { animation: draw 1.7s ease-in-out forwards; }
-.run .disc { animation: pop .45s cubic-bezier(.2,1.5,.4,1) 1.75s forwards; }
-.run .mark { animation: away .4s ease 1.75s forwards; }
+.run circle { animation: draw .9s ease-in-out forwards; }
+.run .disc { animation: pop .45s cubic-bezier(.2,1.5,.4,1) .95s forwards; }
+.run .mark { animation: away .4s ease .95s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes pop { to { transform: scale(1); } }
 @keyframes away { to { opacity: 0; } }

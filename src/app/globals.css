@@ -8,7 +8,10 @@
   --font-sans: var(--font-archivo);
   --font-mono: var(--font-geist-mono);
 }
-
+:root {
+  --font-archivo: "Archivo Variable", Arial, sans-serif;
+  --font-geist-mono: "JetBrains Mono Variable", Consolas, monospace;
+}
 /* ---------- themes ---------- */
 :root { --ink:#0a0d1c; --paper:#fbf1e4; --hot:#ffb52e; --panel:#1f1d3a; --panel-line:#2e2b50; --dim:rgba(251,241,228,.66); --line:rgba(251,241,228,.16); --sun-a:#ff7444; --sun-b:#de3a25; }
 :root[data-theme="midnight"] { --ink:#060c1c; --paper:#eaf3ff; --hot:#7fd0ff; --panel:#14233f; --panel-line:#20355c; --dim:rgba(234,243,255,.66); --line:rgba(234,243,255,.16); --sun-a:#86a8ff; --sun-b:#3a63ee; }
@@ -17,7 +20,7 @@
 
 /* ---------- base ---------- */
 * { box-sizing:border-box; }
-html { background:var(--ink); overflow-x:clip; scroll-behavior:smooth; scrollbar-width:none; }
+html { background:var(--ink); overflow-x:clip; scrollbar-width:none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; width:0; height:0; }
 body { margin:0; overflow-x:clip; background:var(--ink); color:var(--paper); font-family:var(--font-archivo), Arial, sans-serif; -webkit-font-smoothing:antialiased; }
 ::selection { background:var(--hot); color:var(--ink); }

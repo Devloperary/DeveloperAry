@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { SITE, SITE_MONOGRAM } from "@/config/site";
-import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { glide, useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { scramble } from "@/lib/scramble";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useActiveSection } from "@/lib/useActiveSection";
@@ -16,6 +17,7 @@ const links = [
 ] as const;
 
 export function Rail() {
+  const onHome = usePathname() === "/";
   const active = useActiveSection();
   const [scrambleRequest, setScrambleRequest] = useState(0);
   const scrambleTargetRef = useRef<{ element: HTMLButtonElement; label: string } | null>(null);
@@ -31,16 +33,14 @@ export function Rail() {
 
   const navigate = (id: string) => {
     const el = document.getElementById(id);
-    if (!el) return;
-    const screens = Math.abs(el.getBoundingClientRect().top) / window.innerHeight;
-    const duration = Math.min(4.5, Math.max(0.9, screens * 0.8));
-    if (lenis?.current) lenis.current.scrollTo(el, { offset: id === "work" ? 0 : -24, duration });
-    else el.scrollIntoView({ behavior: "smooth" });
+    if (!el) { window.location.assign(`/#${id}`); return; }
+    if (lenis?.current) glide(lenis.current, el);
+    else el.scrollIntoView();
   };
 
   return (
     <aside className="rail" aria-label="Primary navigation">
-      <a className="rail-logo display" href="#top" aria-label="Back to top">{SITE_MONOGRAM}</a>
+      <a className="rail-logo display" href={onHome ? "#top" : "/"} aria-label="Back to top">{SITE_MONOGRAM}</a>
       <div className="rail-bottom">
         <nav className="rail-nav">
           {links.map(([label, id]) => (

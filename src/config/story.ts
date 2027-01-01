@@ -15,10 +15,11 @@ export const THEMES: Record<ThemeName, Theme> = {
 };
 
 export const HERO_TEXT =
-  "I build websites. Electrical engineering at SVNIT, web developer for Phoenix Racing.";
+  "I design and build interactive websites. Electrical engineering student at SVNIT, web developer for Phoenix Racing.";
 
 export type RingProject = {
-  name: string; tech: string[]; live: string; repo: string;
+  name: string; line: string; tech: string[]; live: string; repo: string;
+  story?: string;
   /** Put the screenshot in /public/projects and write its path here */
   image?: string;
 };
@@ -26,10 +27,10 @@ export type RingProject = {
 const GH = "https://github.com/Devloperary";
 
 export const RING_PROJECTS: RingProject[] = [
-  { name: "Phoenix Racing", tech: ["Next.js", "React", "TypeScript", "Tailwind", "Git"], live: "https://phoenix-racing-website.vercel.app/", repo: `${GH}/phoenix-racing-website`, image: "/projects/phoenix.webp" },
-  { name: "ApplyTrack", tech: ["Next.js", "React", "TypeScript", "Tailwind", "Clerk"], live: "https://applytrack-gold.vercel.app", repo: `${GH}/applytrack`, image: "/projects/applytrack.webp" },
-  { name: "Focus Desk", tech: ["Next.js", "React", "JavaScript", "MongoDB", "Tailwind"], live: "https://focus-desk-xi.vercel.app/", repo: `${GH}/Focus-Desk`, image: "/projects/focus-desk.webp" },
-  { name: "Attendly", tech: ["Next.js", "React", "TypeScript", "Tailwind"], live: "https://bunkwise-blond.vercel.app/", repo: `${GH}/bunkwise`, image: "/projects/attendly.webp" },
+  { name: "Phoenix Racing", line: "Our Formula Student team's website, with 3D views of the car. Built with a teammate.", tech: ["Next.js", "React", "TypeScript", "Tailwind", "GSAP"], live: "https://phoenix-racing-website.vercel.app/", repo: `${GH}/phoenix-racing-website`, story: "/work/phoenix", image: "/projects/phoenix.webp" },
+  { name: "ApplyTrack", line: "Follows every job application from wishlist to offer, and reminds you to follow up.", tech: ["Next.js", "React", "TypeScript", "Tailwind", "Clerk"], live: "https://applytrack-gold.vercel.app", repo: `${GH}/applytrack`, image: "/projects/applytrack.webp" },
+  { name: "Focus Desk", line: "Tasks, goals and Pomodoro focus sessions in one workspace.", tech: ["Next.js", "React", "JavaScript", "MongoDB", "Tailwind"], live: "https://focus-desk-xi.vercel.app/", repo: `${GH}/Focus-Desk`, image: "/projects/focus-desk.webp" },
+  { name: "BunkWise", line: "Reads your timetable with AI and tells you how many classes you can safely skip.", tech: ["Next.js", "React", "TypeScript", "Tailwind", "Gemini"], live: "https://bunkwise-blond.vercel.app/", repo: `${GH}/bunkwise`, image: "/projects/attendly.webp" },
 ];
 
 const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
@@ -64,7 +65,7 @@ export const LOGOS: Logo[] = [
 
 export const STEPS = [
   { year: "2024", title: "SVNIT, Surat", text: "B.Tech in Electrical Engineering, 2024 to 2028, CGPA 9.48. Social media team for Mindbend, the tech fest." },
-  { year: "2025", title: "Two apps live", text: "Built Focus Desk and Attendly. Also finished courses in C++ and Java data structures." },
+  { year: "2025", title: "Two apps live", text: "Built Focus Desk and BunkWise. Also finished courses in C++ and Java data structures." },
   { year: "NOW", title: "Phoenix Racing", text: "Technical member and website developer for the Formula Student team. ApplyTrack went live in 2026 too." },
 ];
 

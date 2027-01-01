@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./Preloader.module.css";
 
-const DRAW = 1700; // ms, same as the ring animation in the CSS
+const DRAW = 900; // ms, same as the ring animation in the CSS
 
 export default function Preloader() {
   const [phase, setPhase] = useState<"wait" | "run" | "out" | "gone">("wait");
@@ -38,7 +38,7 @@ export default function Preloader() {
       at(0, () => setPhase("run"));
       tick = window.setInterval(
         () => setCount(Math.min(100, Math.round(((performance.now() - start) / DRAW) * 100))), 40);
-      at(2350, end);
+      at(1400, end);
     }
     return () => { timers.forEach(clearTimeout); window.clearInterval(tick); };
   }, []);

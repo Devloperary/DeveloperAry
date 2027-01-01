@@ -10,7 +10,7 @@ export const SITE = {
   resume: "/resume.pdf",
   copyrightYear: 2026,
   available: "",
-  url: "https://yourdomain.dev",
+  url: "https://developer-ary.vercel.app",
 };
 
 export const SITE_MONOGRAM = SITE.name.startsWith("ACP")

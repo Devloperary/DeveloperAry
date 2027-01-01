@@ -42,6 +42,8 @@
 .mask { margin: 0; overflow: hidden; padding-top: 4px; font: inherit; }
 .mask .big { display: block; font-size: clamp(44px, 6.4vw, 104px); }
 .caption p { margin: 6px 0 16px; }
+.caption .line { margin-bottom: 4px; }
+.caption .tech { margin-top: 0; }
 .caption .button { margin: 0 4px; }
 
 /* Stack */
@@ -93,3 +95,5 @@
 .hero > div:not(.player) > :nth-child(3), .caption > :nth-child(3), .about > :nth-child(3) { transition-delay: 140ms; }
 .hero > div:not(.player) > :nth-child(n+4), .caption > :nth-child(n+4), .about > :nth-child(n+4) { transition-delay: 210ms; }
 .hero[data-in="false"] > div:not(.player) > *, .caption[data-in="false"] > *, .step[data-in="false"] > *, .about[data-in="false"] > *, .core[data-in="false"] > * { opacity: 0; translate: 0 22px; scale: .92; transition-delay: 0s; }
+
+@media (max-width: 400px) { .caption .button { padding: 0 14px; } }

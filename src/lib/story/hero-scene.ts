@@ -118,6 +118,14 @@ export function createHero(canvas: HTMLCanvasElement, font: Font) {
 
   let trash: { dispose: () => void }[] = [];
   let phone = false, field = "#c23320", sunAngle = 0.16;
+  let quality = 1, box = { width: 1, height: 1, dpr: 1 };
+  const fitBuffers = () => {
+    renderer.setPixelRatio(Math.min(box.dpr, phone ? 1.3 : 1.6) * quality);
+    renderer.setSize(box.width, box.height, false);
+    const size = renderer.getDrawingBufferSize(new THREE.Vector2());
+    mirror.setSize(Math.max(1, size.x >> 1), Math.max(1, size.y >> 1));
+    roadUniforms.z.value.copy(size);
+  };
 
   const clearName = () => {
     name.clear();
@@ -154,13 +162,14 @@ export function createHero(canvas: HTMLCanvasElement, font: Font) {
     resize(width: number, height: number, dpr: number, isPhone: boolean, angle: number) {
       phone = isPhone;
       sunAngle = angle;
-      renderer.setPixelRatio(Math.min(dpr, phone ? 1.3 : 1.6));
-      renderer.setSize(width, height, false);
-      const size = renderer.getDrawingBufferSize(new THREE.Vector2());
-      mirror.setSize(Math.max(1, size.x >> 1), Math.max(1, size.y >> 1));
-      roadUniforms.z.value.copy(size);
+      box = { width, height, dpr };
+      fitBuffers();
       camera.aspect = width / height;
       buildName();
+    },
+    setQuality(value: number) {
+      quality = value;
+      fitBuffers();
     },
     setTheme(theme: Theme) {
       skyUniforms.ct.value.set(theme.top);
