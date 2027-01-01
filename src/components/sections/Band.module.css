@@ -1,7 +1,0 @@
-.wrap { position: relative; height: clamp(190px, 18vw, 420px); margin: clamp(24px, 4vh, 56px) 0; overflow: hidden; }
-.strip { position: absolute; left: -8%; top: 50%; width: 116%; overflow: hidden; white-space: nowrap; color: var(--ink); }
-.front { background: var(--hot); padding: clamp(10px, 1.2vw, 22px) 0; font-size: clamp(2rem, 4.6vw, 5.5rem); transform: translateY(-50%) rotate(-3.5deg); }
-.back { background: var(--paper); padding: clamp(8px, 1vw, 18px) 0; font-size: clamp(1.2rem, 2.6vw, 3rem); transform: translateY(-50%) rotate(6.5deg); }
-.front > div { --dot: var(--paper); }
-.back > div { --dot: var(--hot); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
