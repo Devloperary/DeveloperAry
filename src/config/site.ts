@@ -8,7 +8,7 @@ export const SITE = {
   githubHandle: "Devloperary",
   linkedin: "https://www.linkedin.com/in/arya-patel-142790378/",
   resume: "/resume.pdf",
-  copyrightYear: 2026,
+  copyrightYear: 2027,
   available: "",
   url: "https://developer-ary.vercel.app",
 };
